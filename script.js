@@ -2,73 +2,9 @@ const DISCORD_ID       = '1337842559174836329';
 const DISCORD_INVITE   = 'https://discord.gg/jDZEyVz8AY';
 const PROXY_URL        = `https://api.lanyard.rest/v1/users/${DISCORD_ID}`;
 
-const CUSTOM_PROFILE = {
-  displayName: '! Killa',
-  username: '@.playfabauth.',
-  avatar: 'https://cdn.discordapp.com/attachments/1576999950019989514/1577000122166808606/961659326699847521.png?ex=6b0ef750&is=6b0da5d0&hm=d40fc031356d3a573db375754d0c3c68807eec11fc14e7070de0b83685c20dcf&'
-};
-
-async function fetchDiscordProfile() {
-  document.getElementById('display-name').textContent = CUSTOM_PROFILE.displayName;
-  document.getElementById('username').textContent = CUSTOM_PROFILE.username;
-  document.getElementById('avatar').src = CUSTOM_PROFILE.avatar;
-
-  try {
-    const res  = await fetch(PROXY_URL);
-    const json = await res.json();
-
-    if (!json.success) throw new Error('Lanyard failed');
-
-    const status = json.data.discord_status;
-    const dot = document.querySelector('.status-dot');
-    const statusTxt = document.querySelector('.status-text');
-
-    dot.className = 'status-dot';
-    dot.style.background = '';
-    if (status === 'online') {
-      dot.classList.add('online');
-      statusTxt.textContent = 'online';
-    } else if (status === 'idle') {
-      dot.style.background = '#faa81a';
-      statusTxt.textContent = 'idle';
-    } else if (status === 'dnd') {
-      dot.style.background = '#ed4245';
-      statusTxt.textContent = 'do not disturb';
-    } else {
-      dot.classList.add('offline');
-      statusTxt.textContent = 'offline';
-    }
-
-  } catch (err) {
-    console.warn('[Killa] Discord status fetch failed:', err);
-  }
-}
-
-const GITHUB_USER = 'Killadabest';
-
-async function fetchGitHubProfile() {
-  try {
-    const res = await fetch(`https://api.github.com/users/${GITHUB_USER}`);
-    if (!res.ok) throw new Error('GitHub fetch failed');
-    const data = await res.json();
-
-    const reposEl = document.getElementById('stat-repos');
-    const followersEl = document.getElementById('stat-followers');
-    const followingEl = document.getElementById('stat-following');
-
-    if (reposEl && typeof data.public_repos === 'number') {
-      reposEl.textContent = data.public_repos;
-    }
-    if (followersEl && typeof data.followers === 'number') {
-      followersEl.textContent = data.followers;
-    }
-    if (followingEl && typeof data.following === 'number') {
-      followingEl.textContent = data.following;
-    }
-  } catch (err) {
-    console.warn('[Killa] GitHub fetch failed:', err);
-  }
-}
+document.getElementById('display-name').textContent = '! Killa';
+document.getElementById('username').textContent = '@.playfabauth.';
+document.getElementById('avatar').src = 'https://cdn.discordapp.com/attachments/1576999950019989514/1577000122166808606/961659326699847521.png?ex=6b0ef750&is=6b0da5d0&hm=d40fc031356d3a573db375754d0c3c68807eec11fc14e7070de0b83685c20dcf&';
 
 function initDiscordModal() {
   const modal    = document.getElementById('discord-modal');
@@ -154,8 +90,6 @@ function initSectionToggles() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  fetchDiscordProfile();
-  fetchGitHubProfile();
   initDiscordModal();
   initCopyButtons();
   initSectionToggles();
