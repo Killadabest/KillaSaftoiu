@@ -47,24 +47,6 @@
             <span class="badge accent">Kypex</span>
           </div>
         </div>
-        <div class="stats-row">
-          <div class="stat-item">
-            <span class="stat-num" id="stat-repos">33</span>
-            <span class="stat-label">Scripts</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-num" id="stat-stars">0</span>
-            <span class="stat-label">Stars</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-num" id="stat-followers">5</span>
-            <span class="stat-label">Followers</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-num" id="stat-following">5</span>
-            <span class="stat-label">Following</span>
-          </div>
-        </div>
       </section>
 
       <section class="card-section">
@@ -124,27 +106,5 @@
   </div>
 
   <script src="script.js"></script>
-
-  <script>
-    (async () => {
-      try {
-        const uRes = await fetch('https://api.github.com/users/Killadabest');
-        if (uRes.ok) {
-          const uData = await uRes.json();
-          if (typeof uData.public_repos === 'number') document.getElementById('stat-repos').textContent = uData.public_repos;
-          if (typeof uData.followers === 'number') document.getElementById('stat-followers').textContent = uData.followers;
-          if (typeof uData.following === 'number') document.getElementById('stat-following').textContent = uData.following;
-        }
-        const rRes = await fetch('https://api.github.com/users/Killadabest/repos?per_page=100');
-        if (rRes.ok) {
-          const repos = await rRes.json();
-          if (Array.isArray(repos)) {
-            const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-            document.getElementById('stat-stars').textContent = totalStars;
-          }
-        }
-      } catch (_) {}
-    })();
-  </script>
 </body>
 </html>
