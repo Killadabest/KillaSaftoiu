@@ -6,6 +6,32 @@ document.getElementById('display-name').textContent = '! Killa';
 document.getElementById('username').textContent = '@.playfabauth.';
 document.getElementById('avatar').src = 'https://cdn.discordapp.com/attachments/1576999950019989514/1577000122166808606/961659326699847521.png?ex=6b0ef750&is=6b0da5d0&hm=d40fc031356d3a573db375754d0c3c68807eec11fc14e7070de0b83685c20dcf&';
 
+const GITHUB_USER = 'Killadabest';
+
+async function fetchGitHubProfile() {
+  try {
+    const res = await fetch(`https://api.github.com/users/${GITHUB_USER}`);
+    if (!res.ok) throw new Error('GitHub fetch failed');
+    const data = await res.json();
+
+    const reposEl = document.getElementById('stat-repos');
+    const followersEl = document.getElementById('stat-followers');
+    const followingEl = document.getElementById('stat-following');
+
+    if (reposEl && typeof data.public_repos === 'number') {
+      reposEl.textContent = data.public_repos;
+    }
+    if (followersEl && typeof data.followers === 'number') {
+      followersEl.textContent = data.followers;
+    }
+    if (followingEl && typeof data.following === 'number') {
+      followingEl.textContent = data.following;
+    }
+  } catch (err) {
+    console.warn('[Killa] GitHub fetch failed:', err);
+  }
+}
+
 function initDiscordModal() {
   const modal    = document.getElementById('discord-modal');
   const row      = document.getElementById('discord-row');
@@ -90,6 +116,7 @@ function initSectionToggles() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  fetchGitHubProfile();
   initDiscordModal();
   initCopyButtons();
   initSectionToggles();
