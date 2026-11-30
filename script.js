@@ -2,38 +2,29 @@ const DISCORD_ID       = '1337842559174836329';
 const DISCORD_INVITE   = 'https://discord.gg/jDZEyVz8AY';
 const PROXY_URL        = `https://api.lanyard.rest/v1/users/${DISCORD_ID}`;
 
+const CUSTOM_PROFILE = {
+  displayName: '! Killa',
+  username: '@.playfabauth.',
+  avatar: 'https://cdn.discordapp.com/attachments/1576999950019989514/1577000122166808606/961659326699847521.png?ex=6b0ef750&is=6b0da5d0&hm=d40fc031356d3a573db375754d0c3c68807eec11fc14e7070de0b83685c20dcf&'
+};
 
 async function fetchDiscordProfile() {
+  document.getElementById('display-name').textContent = CUSTOM_PROFILE.displayName;
+  document.getElementById('username').textContent = CUSTOM_PROFILE.username;
+  document.getElementById('avatar').src = CUSTOM_PROFILE.avatar;
+
   try {
     const res  = await fetch(PROXY_URL);
     const json = await res.json();
 
     if (!json.success) throw new Error('Lanyard failed');
 
-    const data = json.data.discord_user;
-
-
-    const avatarEl = document.getElementById('avatar');
-    if (data.avatar) {
-      const ext = data.avatar.startsWith('a_') ? 'gif' : 'png';
-      avatarEl.src = `https://cdn.discordapp.com/avatars/${data.id}/${data.avatar}.${ext}?size=128`;
-    } else {
-      // default discord avatar
-      const idx = (parseInt(data.id) >> 22) % 6;
-      avatarEl.src = `https://cdn.discordapp.com/embed/avatars/${idx}.png`;
-    }
-
-
-    const displayName = data.global_name || data.username;
-    document.getElementById('display-name').textContent = displayName;
-    document.getElementById('username').textContent = `@${data.username}`;
-
-
-    const status = json.data.discord_status; // online / idle / dnd / offline
+    const status = json.data.discord_status;
     const dot = document.querySelector('.status-dot');
     const statusTxt = document.querySelector('.status-text');
 
     dot.className = 'status-dot';
+    dot.style.background = '';
     if (status === 'online') {
       dot.classList.add('online');
       statusTxt.textContent = 'online';
@@ -49,14 +40,9 @@ async function fetchDiscordProfile() {
     }
 
   } catch (err) {
-    console.warn('[Killa] Discord fetch failed:', err);
-    // fallback
-    document.getElementById('display-name').textContent = 'Killa';
-    document.getElementById('username').textContent = '@killa';
-    document.getElementById('avatar').src = 'https://cdn.discordapp.com/embed/avatars/0.png';
+    console.warn('[Killa] Discord status fetch failed:', err);
   }
 }
-
 
 const GITHUB_USER = 'Killadabest';
 
@@ -83,7 +69,6 @@ async function fetchGitHubProfile() {
     console.warn('[Killa] GitHub fetch failed:', err);
   }
 }
-
 
 function initDiscordModal() {
   const modal    = document.getElementById('discord-modal');
@@ -125,7 +110,6 @@ function initDiscordModal() {
   });
 }
 
-
 function initCopyButtons() {
   document.querySelectorAll('.copy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -143,7 +127,6 @@ function initCopyButtons() {
   });
 }
 
-
 function showToast(msg = 'Copied!') {
   const toast = document.getElementById('copy-toast');
   toast.textContent = msg;
@@ -151,7 +134,6 @@ function showToast(msg = 'Copied!') {
   clearTimeout(toast._timer);
   toast._timer = setTimeout(() => toast.classList.remove('show'), 2000);
 }
-
 
 function initSectionToggles() {
   document.querySelectorAll('.section-header').forEach(header => {
@@ -170,7 +152,6 @@ function initSectionToggles() {
     });
   });
 }
-
 
 document.addEventListener('DOMContentLoaded', () => {
   fetchDiscordProfile();
